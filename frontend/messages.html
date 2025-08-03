@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages - Decentralized Twitter</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="messages.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.8.0/dist/web3.min.js"></script>
+</head>
+<body>
+    <div class="messages-page">
+        <!-- Header -->
+        <header class="messages-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <i class="fab fa-twitter"></i>
+                    <h1>DeTwitter Messages</h1>
+                </div>
+                <div class="header-actions">
+                    <div id="connectionStatus" class="connection-status">
+                        <button id="connectWallet" class="connect-btn">Connect Wallet</button>
+                        <div id="walletInfo" class="wallet-info" style="display: none;">
+                            <span id="walletAddress"></span>
+                            <button id="disconnectWallet" class="disconnect-btn">Disconnect</button>
+                        </div>
+                    </div>
+                    <a href="index.html" class="back-btn">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to Home
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="messages-main">
+            <div class="container">
+                <!-- Page Title -->
+                <div class="page-title">
+                    <h2>Messages Center</h2>
+                    <p>Send and receive private messages on the blockchain</p>
+                </div>
+
+                <!-- Messages Layout -->
+                <div class="messages-layout">
+                    <!-- Left Panel - Conversations List -->
+                    <div class="conversations-panel">
+                        <div class="panel-header">
+                            <h3><i class="fas fa-comments"></i> Conversations</h3>
+                            <button id="refreshConversations" class="refresh-btn">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                        <div class="conversations-search">
+                            <input 
+                                type="text" 
+                                id="searchConversations" 
+                                placeholder="Search conversations..." 
+                                class="search-input"
+                            >
+                        </div>
+                        <div id="conversationsList" class="conversations-list">
+                            <!-- Conversations will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Right Panel - Message Thread -->
+                    <div class="message-thread-panel">
+                        <!-- Chat Header -->
+                        <div class="chat-header">
+                            <div class="chat-info">
+                                <div id="chatPartner" class="chat-partner">
+                                    <i class="fas fa-user-circle"></i>
+                                    <span>Select a conversation</span>
+                                </div>
+                                <div id="chatStatus" class="chat-status"></div>
+                            </div>
+                            <div class="chat-actions">
+                                <button id="clearChatBtn" class="action-btn" style="display: none;">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Messages Area -->
+                        <div id="messagesArea" class="messages-area">
+                            <div class="no-conversation">
+                                <i class="fas fa-comments"></i>
+                                <h3>No conversation selected</h3>
+                                <p>Choose a conversation from the left panel or start a new message</p>
+                            </div>
+                        </div>
+
+                        <!-- Message Composer -->
+                        <div class="message-composer">
+                            <div class="composer-header">
+                                <input 
+                                    type="text" 
+                                    id="recipientAddress" 
+                                    placeholder="Recipient address (0x...)" 
+                                    class="recipient-input"
+                                >
+                                <button id="validateAddressBtn" class="validate-btn">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                            </div>
+                            <div class="composer-body">
+                                <textarea 
+                                    id="messageContent" 
+                                    placeholder="Type your message..." 
+                                    class="message-input"
+                                    maxlength="500"
+                                ></textarea>
+                                <div class="composer-actions">
+                                    <div class="message-info">
+                                        <span class="char-counter">
+                                            <span id="messageCharCount">0</span>/500
+                                        </span>
+                                    </div>
+                                    <button id="sendMessageBtn" class="send-btn" disabled>
+                                        <i class="fas fa-paper-plane"></i>
+                                        Send Message
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistics Panel -->
+                <div class="stats-panel">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-paper-plane"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4 id="sentMessagesCount">0</h4>
+                            <p>Messages Sent</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-inbox"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4 id="receivedMessagesCount">0</h4>
+                            <p>Messages Received</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4 id="totalConversationsCount">0</h4>
+                            <p>Conversations</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-network-wired"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4 id="networkName">Not connected</h4>
+                            <p>Network</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="messages-footer">
+            <div class="container">
+                <p>&copy; 2024 Decentralized Twitter. All rights reserved.</p>
+                <p>Your messages are stored securely on the blockchain.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Loading Modal -->
+    <div id="loadingModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="spinner"></div>
+            <p>Processing transaction...</p>
+        </div>
+    </div>
+
+    <script type="module" src="js/messages-app.js"></script>
+</body>
+</html>

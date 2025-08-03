@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operators - Decentralized Twitter</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="operators.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.8.0/dist/web3.min.js"></script>
+</head>
+<body>
+    <div class="operators-page">
+        <!-- Header -->
+        <header class="operators-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <i class="fab fa-twitter"></i>
+                    <h1>DeTwitter Operators</h1>
+                </div>
+                <div class="header-actions">
+                    <div id="connectionStatus" class="connection-status">
+                        <button id="connectWallet" class="connect-btn">Connect Wallet</button>
+                        <div id="walletInfo" class="wallet-info" style="display: none;">
+                            <span id="walletAddress"></span>
+                            <button id="disconnectWallet" class="disconnect-btn">Disconnect</button>
+                        </div>
+                    </div>
+                    <a href="index.html" class="back-btn">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to Home
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="operators-main">
+            <div class="container">
+                <!-- Page Title -->
+                <div class="page-title">
+                    <h2>Operator Management</h2>
+                    <p>Manage who can act on your behalf and tweet as an operator for others</p>
+                </div>
+
+                <!-- Operator Sections -->
+                <div class="operators-grid">
+                    <!-- Allow/Disallow Operator Section -->
+                    <section class="operator-card">
+                        <div class="card-header">
+                            <i class="fas fa-user-cog"></i>
+                            <h3>Manage Operators</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="operator-form">
+                                <input 
+                                    type="text" 
+                                    id="operatorAddress" 
+                                    placeholder="Enter operator address (0x...)" 
+                                    class="operator-input"
+                                >
+                                <div class="operator-buttons">
+                                    <button id="allowOperatorBtn" class="operator-btn allow">
+                                        <i class="fas fa-user-plus"></i>
+                                        Allow Operator
+                                    </button>
+                                    <button id="disallowOperatorBtn" class="operator-btn disallow">
+                                        <i class="fas fa-user-minus"></i>
+                                        Disallow Operator
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="operator-info">
+                                <p><i class="fas fa-info-circle"></i> Operators can tweet and send messages on your behalf. Only grant this permission to trusted addresses.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Check Operator Status Section -->
+                    <section class="operator-card">
+                        <div class="card-header">
+                            <i class="fas fa-search"></i>
+                            <h3>Check Operator Status</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="operator-check-form">
+                                <input 
+                                    type="text" 
+                                    id="checkOperatorAddress" 
+                                    placeholder="Enter address to check operator status" 
+                                    class="operator-input"
+                                >
+                                <button id="checkOperatorBtn" class="operator-btn check">
+                                    <i class="fas fa-search"></i>
+                                    Check Status
+                                </button>
+                            </div>
+                            <div id="operatorStatusResult" class="operator-status-result"></div>
+                        </div>
+                    </section>
+
+                    <!-- Tweet as Operator Section -->
+                    <section class="operator-card tweet-card">
+                        <div class="card-header">
+                            <i class="fas fa-paper-plane"></i>
+                            <h3>Tweet as Operator</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="operator-tweet-form">
+                                <input 
+                                    type="text" 
+                                    id="tweetForAddress" 
+                                    placeholder="Tweet on behalf of this address (0x...)" 
+                                    class="operator-input"
+                                >
+                                <textarea 
+                                    id="operatorTweetContent" 
+                                    placeholder="What would you like to tweet on their behalf?" 
+                                    class="operator-tweet-input"
+                                    maxlength="280"
+                                ></textarea>
+                                <div class="operator-tweet-actions">
+                                    <div class="char-counter">
+                                        <span id="operatorCharCount">0</span>/280
+                                    </div>
+                                    <button id="postOperatorTweetBtn" class="operator-btn tweet" disabled>
+                                        <i class="fas fa-paper-plane"></i>
+                                        Tweet as Operator
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Send Message as Operator Section -->
+                    <section class="operator-card message-card">
+                        <div class="card-header">
+                            <i class="fas fa-envelope"></i>
+                            <h3>Send Message as Operator</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="operator-message-form">
+                                <input 
+                                    type="text" 
+                                    id="messageFromAddress" 
+                                    placeholder="Send from this address (0x...)" 
+                                    class="operator-input"
+                                >
+                                <input 
+                                    type="text" 
+                                    id="messageToAddress" 
+                                    placeholder="Send to this address (0x...)" 
+                                    class="operator-input"
+                                >
+                                <textarea 
+                                    id="operatorMessageContent" 
+                                    placeholder="Message content..." 
+                                    class="operator-message-input"
+                                ></textarea>
+                                <button id="sendOperatorMessageBtn" class="operator-btn message">
+                                    <i class="fas fa-envelope"></i>
+                                    Send Message as Operator
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Contract Information Section -->
+                    <section class="operator-card info-card">
+                        <div class="card-header">
+                            <i class="fas fa-info-circle"></i>
+                            <h3>Contract Information</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="contract-info">
+                                <div class="info-item">
+                                    <span class="info-label">Network:</span>
+                                    <span class="info-value" id="networkName">Not connected</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Contract:</span>
+                                    <span class="info-value" id="contractAddress">Not deployed</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Your Address:</span>
+                                    <span class="info-value" id="userAddress">Not connected</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Recent Activity Section -->
+                    <section class="operator-card activity-card">
+                        <div class="card-header">
+                            <i class="fas fa-history"></i>
+                            <h3>Recent Activity</h3>
+                        </div>
+                        <div class="card-content">
+                            <div id="recentActivity" class="activity-list">
+                                <div class="no-activity">No recent activity</div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="operators-footer">
+            <div class="container">
+                <p>&copy; 2024 Decentralized Twitter. All rights reserved.</p>
+                <p>Manage your operators responsibly and only grant permissions to trusted addresses.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Loading Modal -->
+    <div id="loadingModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="spinner"></div>
+            <p>Processing transaction...</p>
+        </div>
+    </div>
+
+    <script type="module" src="js/operators-app.js"></script>
+</body>
+</html>

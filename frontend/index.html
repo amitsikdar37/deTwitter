@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decentralized Twitter</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.8.0/dist/web3.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Connection Status -->
+        <div id="connectionStatus" class="connection-status">
+            <button id="connectWallet" class="connect-btn">Connect Wallet</button>
+            <div id="walletInfo" class="wallet-info" style="display: none;">
+                <span id="walletAddress"></span>
+                <button id="disconnectWallet" class="disconnect-btn">Disconnect</button>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <i class="fab fa-twitter"></i>
+                <span class="logo-text">DeTwitter</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="home">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-item" data-section="profile">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                
+                <a href="messages.html" class="nav-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>Messages</span>
+                </a>
+
+                <a href="#" class="nav-item" data-section="following">
+                    <i class="fas fa-users"></i>
+                    <span>Following</span>
+                </a>
+               <a href="operators.html" class="nav-item" data-section="operators">
+                    <i class="fas fa-cog"></i>
+                    <span>Operators</span>
+               </a>
+
+            </nav>
+            <button class="tweet-btn" id="tweetBtn" disabled>Tweet</button>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Home Section -->
+            <div id="homeSection" class="content-section">
+                <div class="header">
+                    <h2>Home</h2>
+                    <button id="refreshTweets" class="refresh-btn">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+
+                <!-- Tweet Compose -->
+                <div class="tweet-compose">
+                    <img src="https://via.placeholder.com/50" alt="Profile" class="compose-avatar">
+                    <div class="compose-content">
+                        <textarea id="tweetContent" placeholder="What's happening on the blockchain?" class="compose-input" maxlength="280"></textarea>
+                        <div class="compose-actions">
+                            <div class="char-counter">
+                                <span id="charCount">0</span>/280
+                            </div>
+                            <button id="postTweetBtn" class="tweet-btn-small" disabled>Tweet</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tweet Feed -->
+                <div id="tweetFeed" class="tweet-feed">
+                    <!-- Tweets will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <div id="profileSection" class="content-section" style="display: none;">
+                <div class="header">
+                    <h2>Profile</h2>
+                </div>
+                <div class="profile-content">
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <span class="stat-number" id="tweetCount">0</span>
+                            <span class="stat-label">Tweets</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" id="followingCount">0</span>
+                            <span class="stat-label">Following</span>
+                        </div>
+                    </div>
+                    <div id="userTweets" class="user-tweets">
+                        <!-- User tweets will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Following Section -->
+            <div id="followingSection" class="content-section" style="display: none;">
+                <div class="header">
+                    <h2>Following</h2>
+                </div>
+                <div class="following-content">
+                    <div class="follow-form">
+                        <input type="text" id="followAddress" placeholder="Address to follow (0x...)" class="follow-input">
+                        <button id="followBtn" class="follow-action-btn">Follow</button>
+                    </div>
+                    <div id="followingList" class="following-list">
+                        <!-- Following list will be loaded here -->
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+        <!-- Right Sidebar -->
+        <div class="right-sidebar">
+            <!-- Contract Info -->
+            <div class="widget">
+                <h3>Contract Info</h3>
+                <div class="contract-info">
+                    <p><strong>Network:</strong> <span id="networkName">Not connected</span></p>
+                    <p><strong>Contract:</strong> <span id="contractAddress">Not deployed</span></p>
+                    <p><strong>Total Tweets:</strong> <span id="totalTweets">0</span></p>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="widget">
+                <h3>Recent Activity</h3>
+                <div id="recentActivity" class="activity-list">
+                    <!-- Activity will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Modal -->
+    <div id="loadingModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="spinner"></div>
+            <p>Processing transaction...</p>
+        </div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
