@@ -49,17 +49,10 @@ class DecentralizedTwitterApp {
         document.querySelectorAll('.nav-item').forEach(item => {
             item.addEventListener('click', (e) => {
                 const section = e.currentTarget.dataset.section;
-                
-                // Check if it's the operators section
-                if (section === 'operators') {
-                    // Don't prevent default since we want the link to work normally
-                    // The operators page will open in a new tab due to target="_blank"
-                    return;
+                if (section) {
+                    e.preventDefault();
+                    this.showSection(section);
                 }
-                
-                // For other sections, prevent default and show section
-                e.preventDefault();
-                this.showSection(section);
             });
         });
 
