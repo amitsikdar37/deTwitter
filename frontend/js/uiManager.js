@@ -14,13 +14,20 @@ export class UIManager {
     }
 
     updateWalletUI(userAccount) {
-        document.getElementById('connectWallet').style.display = 'none';
-        document.getElementById('walletInfo').style.display = 'flex';
-        document.getElementById('walletAddress').textContent = formatAddress(userAccount);
+        const connectBtn = document.getElementById('connectWallet');
+        const walletInfo = document.getElementById('walletInfo');
+        const walletAddress = document.getElementById('walletAddress');
         
-        // Enable tweet functionality
-        document.getElementById('tweetBtn').disabled = false;
-        document.getElementById('postTweetBtn').disabled = false;
+        if (connectBtn) connectBtn.style.display = 'none';
+        if (walletInfo) walletInfo.style.display = 'flex';
+        if (walletAddress) walletAddress.textContent = formatAddress(userAccount);
+        
+        // Only enable tweet functionality if elements exist (main page only)
+        const tweetBtn = document.getElementById('tweetBtn');
+        const postTweetBtn = document.getElementById('postTweetBtn');
+        
+        if (tweetBtn) tweetBtn.disabled = false;
+        if (postTweetBtn) postTweetBtn.disabled = false;  
     }
 
     updateWalletDisconnectedUI() {
@@ -173,7 +180,7 @@ export class UIManager {
         const isOwnTweet = tweet.author.toLowerCase() === currentUser?.toLowerCase();
         
         div.innerHTML = `
-            <img src="https://via.placeholder.com/50" alt="Profile" class="tweet-avatar">
+            <img src="https://avatar.iran.liara.run/public/11" alt="Profile" class="tweet-avatar">
             <div class="tweet-content">
                 <div class="tweet-header">
                     <h4 class="${isOwnTweet ? 'own-tweet' : ''}">${formatAddress(tweet.author)}</h4>
